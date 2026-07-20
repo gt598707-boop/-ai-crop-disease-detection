@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>शेतकरी नोंदणी</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+body{
+
+background-image:
+linear-gradient(
+rgba(0,0,0,.45),
+rgba(0,0,0,.45)
+),
+url("/static/images/register.jpg");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+
+}
+
+.register-box{
+
+width:470px;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,255,255,.25);
+
+padding:40px;
+
+border-radius:25px;
+
+text-align:center;
+
+box-shadow:0 20px 40px rgba(0,0,0,.35);
+
+}
+
+.register-box h2{
+
+color:white;
+
+margin-bottom:25px;
+
+font-size:32px;
+
+}
+
+.register-box input{
+
+width:100%;
+
+padding:15px;
+
+margin:10px 0;
+
+border:none;
+
+border-radius:15px;
+
+font-size:16px;
+
+outline:none;
+
+}
+
+.register-box button{
+
+width:100%;
+
+padding:15px;
+
+margin-top:15px;
+
+background:linear-gradient(135deg,#16a34a,#84cc16);
+
+border:none;
+
+border-radius:30px;
+
+color:white;
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+.register-box button:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 12px 25px rgba(0,0,0,.35);
+
+}
+
+.register-box p{
+
+margin-top:20px;
+
+color:white;
+
+}
+
+.register-box a{
+
+color:#ffeb3b;
+
+font-weight:bold;
+
+text-decoration:none;
+
+}
+
+.register-box a:hover{
+
+text-decoration:underline;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="register-box">
+
+<h2>🌾 शेतकरी नोंदणी</h2>
+
+<form action="/register" method="POST">
+
+<input
+type="text"
+name="name"
+placeholder="👤 पूर्ण नाव"
+required>
+
+<input
+type="text"
+name="mobile"
+placeholder="📱 मोबाईल नंबर"
+required>
+
+<input
+type="email"
+name="email"
+placeholder="📧 ईमेल"
+required>
+
+<input
+type="password"
+name="password"
+placeholder="🔒 पासवर्ड"
+required>
+
+<input
+type="password"
+name="confirm_password"
+placeholder="🔐 पासवर्ड पुन्हा टाका"
+required>
+
+<button type="submit">
+✅ नोंदणी करा
+</button>
+
+</form>
+
+<p>
+आधीच खाते आहे?
+<a href="/login">लॉगिन करा</a>
+</p>
+
+</div>
+
+</body>
+
+</html>

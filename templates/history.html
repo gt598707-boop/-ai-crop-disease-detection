@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>विश्लेषण इतिहास</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url("/static/images/history.jpg");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+
+min-height:100vh;
+
+}
+
+/* Navbar */
+
+nav{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:18px 60px;
+
+background:rgba(0,70,30,.75);
+
+backdrop-filter:blur(12px);
+
+box-shadow:0 5px 20px rgba(0,0,0,.35);
+
+}
+
+.logo{
+
+color:white;
+
+font-size:28px;
+
+font-weight:bold;
+
+}
+
+.dashboard-btn{
+
+text-decoration:none;
+
+background:linear-gradient(135deg,#16a34a,#84cc16);
+
+padding:12px 30px;
+
+border-radius:30px;
+
+color:white;
+
+font-weight:bold;
+
+transition:.4s;
+
+}
+
+.dashboard-btn:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 10px 25px rgba(0,0,0,.4);
+
+}
+
+/* Main Container */
+
+.history-box{
+
+width:95%;
+
+max-width:1250px;
+
+margin:40px auto;
+
+padding:35px;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(18px);
+
+border-radius:25px;
+
+border:1px solid rgba(255,255,255,.25);
+
+box-shadow:0 20px 40px rgba(0,0,0,.35);
+
+color:white;
+
+}
+
+.history-box h1{
+
+text-align:center;
+
+font-size:42px;
+
+margin-bottom:30px;
+
+}
+
+/* Statistics */
+
+.stats{
+
+display:flex;
+
+justify-content:center;
+
+gap:25px;
+
+flex-wrap:wrap;
+
+margin-bottom:35px;
+
+}
+
+.stat-card{
+
+width:220px;
+
+padding:25px;
+
+background:rgba(255,255,255,.15);
+
+border-radius:20px;
+
+backdrop-filter:blur(12px);
+
+text-align:center;
+
+transition:.4s;
+
+box-shadow:0 10px 25px rgba(0,0,0,.3);
+
+}
+
+.stat-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.stat-card h2{
+
+font-size:42px;
+
+color:#7CFC00;
+
+margin-bottom:10px;
+
+}
+
+.stat-card p{
+
+font-size:18px;
+
+color:white;
+
+}
+
+/* Search */
+
+.search-box{
+
+width:100%;
+
+display:flex;
+
+justify-content:center;
+
+margin-bottom:25px;
+
+}
+
+.search-box input{
+
+width:350px;
+
+padding:14px;
+
+border:none;
+
+border-radius:30px;
+
+outline:none;
+
+font-size:16px;
+
+}
+
+.search-box button{
+
+margin-left:10px;
+
+padding:14px 25px;
+
+border:none;
+
+border-radius:30px;
+
+background:linear-gradient(135deg,#16a34a,#84cc16);
+
+color:white;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+.search-box button:hover{
+
+transform:translateY(-3px);
+
+}
+/* ===== Table ===== */
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+overflow:hidden;
+
+border-radius:20px;
+
+background:rgba(255,255,255,.08);
+
+}
+
+th{
+
+background:linear-gradient(90deg,#16a34a,#22c55e);
+
+padding:18px;
+
+font-size:18px;
+
+color:white;
+
+}
+
+td{
+
+padding:16px;
+
+text-align:center;
+
+background:rgba(255,255,255,.10);
+
+color:white;
+
+}
+
+tr:nth-child(even){
+
+background:rgba(255,255,255,.05);
+
+}
+
+tr:hover{
+
+background:rgba(34,197,94,.20);
+
+transition:.3s;
+
+}
+
+.empty{
+
+text-align:center;
+
+padding:40px;
+
+font-size:22px;
+
+color:white;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+🌾 AI पीक रोग ओळख प्रणाली
+</div>
+
+<a href="/dashboard" class="dashboard-btn">
+🏠 Dashboard
+</a>
+
+</nav>
+
+<div class="history-box">
+
+<h1>📜 विश्लेषण इतिहास</h1>
+
+<div class="stats">
+
+<div class="stat-card">
+<h2>{{ records|length }}</h2>
+<p>एकूण तपासण्या</p>
+</div>
+
+<div class="stat-card">
+<h2>🌾</h2>
+<p>पीक विश्लेषण</p>
+</div>
+
+<div class="stat-card">
+<h2>🤖</h2>
+<p>AI रिपोर्ट</p>
+</div>
+
+</div>
+
+<div class="search-box">
+
+<input
+type="text"
+id="search"
+placeholder="🔍 पीक किंवा रोग शोधा..."
+onkeyup="searchTable()">
+
+<button>
+Search
+</button>
+
+</div>
+
+{% if records %}
+
+<table id="historyTable">
+
+<tr>
+
+<th>ID</th>
+
+<th>दिनांक</th>
+
+<th>पीक</th>
+
+<th>रोग</th>
+
+<th>अचूकता</th>
+
+</tr>
+
+{% for row in records %}
+
+<tr>
+
+<td><b>{{ row[0] }}</b></td>
+
+<td>{{ row[4] }}</td>
+
+<td>{{ row[1] }}</td>
+
+<td>{{ row[2] }}</td>
+
+<td style="color:#7CFC00;font-weight:bold;">
+{{ row[3] }}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% else %}
+
+<div class="empty">
+
+📭 अजून कोणताही विश्लेषण इतिहास उपलब्ध नाही.
+
+</div>
+
+{% endif %}
+
+</div>
+
+<script>
+
+function searchTable(){
+
+let input=document.getElementById("search").value.toLowerCase();
+
+let table=document.getElementById("historyTable");
+
+let tr=table.getElementsByTagName("tr");
+
+for(let i=1;i<tr.length;i++){
+
+let text=tr[i].innerText.toLowerCase();
+
+tr[i].style.display=text.includes(input)?"":"none";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

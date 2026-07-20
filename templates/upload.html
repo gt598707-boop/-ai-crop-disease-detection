@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>पीक तपासणी</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="upload-page">
+
+<nav>
+
+<div class="logo">
+🌾 AI पीक रोग ओळख प्रणाली
+</div>
+
+<a href="/dashboard" class="dashboard-btn">
+🏠 Dashboard
+</a>
+
+</nav>
+
+<div class="upload-box">
+
+<h1>📸 पिकाचा फोटो तपासा</h1>
+
+<p>
+
+पिकाच्या पानाचा स्पष्ट फोटो अपलोड करा.
+AI काही सेकंदात रोग ओळखेल.
+
+</p>
+
+<form
+action="/result"
+method="POST"
+enctype="multipart/form-data"
+onsubmit="showLoader()">
+
+<label class="photo-card">
+
+<div class="photo-icon">
+📷
+</div>
+
+<h3>Camera / Gallery</h3>
+
+<p>फोटो निवडण्यासाठी येथे क्लिक करा</p>
+
+<input
+type="file"
+name="crop_image"
+accept="image/*"
+capture="environment"
+required
+onchange="previewImage(event)">
+
+</label>
+
+<img id="preview">
+
+<br>
+
+<button class="ai-btn" type="submit">
+
+🤖 AI विश्लेषण करा
+
+</button>
+
+<div class="loader" id="loader">
+
+<div class="spinner"></div>
+
+<p>🤖 AI विश्लेषण सुरू आहे...</p>
+
+</div>
+
+</form>
+
+</div>
+
+<script>
+
+function previewImage(event){
+
+let img=document.getElementById("preview");
+
+img.src=URL.createObjectURL(event.target.files[0]);
+
+img.style.display="block";
+
+}
+
+function showLoader(){
+
+document.getElementById("loader").style.display="block";
+
+}
+
+</script>
+
+</body>
+
+</html>

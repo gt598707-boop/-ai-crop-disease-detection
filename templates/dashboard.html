@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>शेतकरी डॅशबोर्ड</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+background-image:
+linear-gradient(
+rgba(0,0,0,.45),
+rgba(0,0,0,.45)
+),
+url("/static/images/dashboard.jpg");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+background-attachment:fixed;
+
+min-height:100vh;
+
+}
+
+nav{
+
+background:rgba(0,0,0,.35);
+
+backdrop-filter:blur(12px);
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:20px 60px;
+
+}
+
+.logo{
+
+font-size:30px;
+
+font-weight:bold;
+
+color:white;
+
+}
+
+.logout{
+
+background:#e53935;
+
+padding:12px 25px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+color:white;
+
+font-weight:bold;
+
+transition:.4s;
+
+}
+
+.logout:hover{
+
+background:#c62828;
+
+transform:scale(1.05);
+
+}
+
+.dashboard{
+
+padding:60px 40px;
+
+text-align:center;
+
+}
+
+.welcome{
+
+    margin:auto;
+
+    max-width:850px;
+
+    padding:35px;
+
+    background:rgba(255,255,255,0.18);
+
+    backdrop-filter:blur(12px);
+
+    border:1px solid rgba(255,255,255,0.30);
+
+    border-radius:25px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,0.30);
+
+}
+
+.welcome h1{
+
+font-size:45px;
+
+margin-bottom:15px;
+
+}
+
+.welcome p{
+
+font-size:20px;
+
+}
+
+.cards{
+
+display:flex;
+
+justify-content:center;
+
+gap:35px;
+
+margin-top:60px;
+
+flex-wrap:wrap;
+
+}
+
+.card{
+
+width:260px;
+
+background:rgba(255,255,255,.92);
+
+border-radius:25px;
+
+padding:30px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+transition:.4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px) scale(1.05);
+
+}
+
+.icon{
+
+font-size:60px;
+
+margin-bottom:20px;
+
+}
+
+.card h2{
+
+color:#087f23;
+
+margin-bottom:12px;
+
+}
+
+.card p{
+
+color:#555;
+
+font-size:17px;
+
+}
+
+.card a{
+
+text-decoration:none;
+
+color:inherit;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+🌾 AI पीक रोग ओळख
+</div>
+
+<a href="/login" class="logout">
+Logout
+</a>
+
+</nav>
+
+<div class="dashboard">
+
+<div class="welcome">
+
+<h1>👨‍🌾 नमस्कार शेतकरी</h1>
+
+<p>
+AI च्या मदतीने पिकांचा रोग ओळखा आणि योग्य उपाय मिळवा.
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<a href="/upload">
+<div class="icon">📸</div>
+<h2>पीक तपासा</h2>
+<p>फोटो काढा किंवा गॅलरीमधून निवडा.</p>
+</a>
+</div>
+
+<div class="card">
+<a href="/history">
+<div class="icon">📜</div>
+<h2>इतिहास</h2>
+<p>मागील तपासणी पहा.</p>
+</a>
+</div>
+
+<div class="card">
+<div class="icon">🌦️</div>
+<h2>हवामान</h2>
+<p>लवकरच उपलब्ध.</p>
+</div>
+
+<div class="card">
+<div class="icon">🌱</div>
+<h2>शेती माहिती</h2>
+<p>आधुनिक शेतीविषयी माहिती.</p>
+</div>
+
+</div><div class="card">
+
+<div class="icon">
+🤖
+</div>
+
+<h2>
+शेतकरी AI सहाय्यक
+</h2>
+
+<p>
+पिकांबद्दल प्रश्न विचारा आणि AI कडून मार्गदर्शन मिळवा.
+</p>
+
+<a href="/chatbot">
+
+<button>
+💬 Chat सुरू करा
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

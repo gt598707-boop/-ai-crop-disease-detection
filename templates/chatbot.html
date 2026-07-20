@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>शेतकरी AI सहाय्यक</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="chat-page">
+
+
+<nav>
+
+<div class="logo">
+🌾 AI पीक रोग ओळख प्रणाली
+</div>
+
+<a href="/dashboard" class="dashboard-btn">
+🏠 Dashboard
+</a>
+
+</nav>
+
+
+
+<div class="chat-container">
+
+
+<h1>
+🤖 शेतकरी AI सहाय्यक
+</h1>
+
+
+<p class="subtitle">
+
+पिकांबद्दल प्रश्न विचारा आणि AI कडून मार्गदर्शन मिळवा.
+
+</p>
+
+
+
+<div class="chat-box" id="chatBox">
+
+
+<div class="bot-message">
+
+🤖 नमस्कार शेतकरी मित्रा!  
+मी तुमच्या पिकांबद्दल मदत करू शकतो.
+
+</div>
+
+
+</div>
+
+
+
+<div class="input-area">
+
+
+<input 
+type="text"
+id="userInput"
+placeholder="उदा. टोमॅटोच्या पानावर डाग आहेत काय करू?"
+>
+
+
+<button onclick="sendMessage()">
+
+📤 पाठवा
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+async function sendMessage(){
+
+let input = document.getElementById("userInput");
+
+let message = input.value.trim();
+
+
+if(message === "")
+return;
+
+
+let chat = document.getElementById("chatBox");
+
+
+// User message
+
+chat.innerHTML +=
+`
+<div class="user-message">
+👨‍🌾 ${message}
+</div>
+`;
+
+input.value = "";
+
+
+// Loading message
+
+chat.innerHTML +=
+`
+<div class="bot-message" id="loading">
+🤖 AI विचार करत आहे...
+</div>
+`;
+
+chat.scrollTop = chat.scrollHeight;
+
+
+// Send message to Flask
+
+let response = await fetch("/chat",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/x-www-form-urlencoded"
+},
+
+body:
+"message=" + encodeURIComponent(message)
+
+});
+
+
+let reply = await response.text();
+
+
+// Remove loading
+
+let loader = document.getElementById("loading");
+
+if(loader){
+    loader.remove();
+}
+
+
+// AI response
+
+chat.innerHTML +=
+`
+<div class="bot-message">
+🤖 ${reply}
+</div>
+`;
+
+chat.scrollTop = chat.scrollHeight;
+
+
+}
+
+</script>
+
+
+</script>
+
+
+
+</body>
+
+</html>
